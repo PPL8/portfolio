@@ -106,7 +106,7 @@ content:
         type: boolean
         default: true
       - name: order
-        label: 노출 순서 (0이면 자동)
+        label: 노출 순서 (0이면 최신 작품 우선 자동 배치)
         type: number
         required: true
         default: 0
@@ -210,7 +210,7 @@ content:
         type: boolean
         default: true
       - name: order
-        label: 노출 순서 (0이면 자동)
+        label: 노출 순서 (0이면 최신 작품 우선 자동 배치)
         type: number
         required: true
         default: 0
@@ -314,7 +314,7 @@ content:
         type: boolean
         default: true
       - name: order
-        label: 노출 순서 (0이면 자동)
+        label: 노출 순서 (0이면 최신 작품 우선 자동 배치)
         type: number
         required: true
         default: 0
