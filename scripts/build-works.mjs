@@ -40,12 +40,24 @@ for (const collection of collections) {
     collectionItems.push(item);
   }
 
-  // A zero (or negative) order means "assign the next order" for this collection.
-  let nextOrder = Math.max(0, ...collectionItems.filter((item) => item.order > 0).map((item) => item.order));
-  for (const item of collectionItems) {
-    if (item.order <= 0) {
-      item.order = ++nextOrder;
-    }
+  // An order of 0 means automatic placement at the top of this collection.
+  // Among automatic items, newer dates appear first; manually numbered items keep
+  // their relative order and remain below automatically placed items.
+  const automaticItems = collectionItems.filter((item) => item.order <= 0);
+  const manualItems = collectionItems.filter((item) => item.order > 0);
+  const dateValue = (item) => {
+    const parsed = Date.parse(item.date || "");
+    if (Number.isFinite(parsed)) return parsed;
+    const year = Number(item.year);
+    return Number.isFinite(year) ? Date.UTC(year, 0, 1) : 0;
+  };
+  automaticItems.sort((a, b) =>
+    (dateValue(b) - dateValue(a)) || a.title.localeCompare(b.title, "ko")
+  );
+  automaticItems.forEach((item, index) => {
+    item.order = index - automaticItems.length;
+  });
+  for (const item of [...automaticItems, ...manualItems]) {
     all.push(item);
   }
 }
